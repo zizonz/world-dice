@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>월드 다이스</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="board">
+    <div id="center">
+      <h1>🎲 월드 다이스</h1>
+      <div id="jackpot"></div>
+      <div id="dice"><span class="die" id="d1">⚀</span><span class="die" id="d2">⚀</span></div>
+      <div id="message"></div>
+      <div id="buttons">
+        <button id="btn-roll">🎲 주사위 굴리기</button>
+        <button id="btn-buy" class="hidden"></button>
+        <button id="btn-build" class="hidden"></button>
+        <button id="btn-end" class="hidden secondary">패스</button>
+      </div>
+      <div id="players"></div>
+      <ul id="log"></ul>
+    </div>
+  </div>
+
+  <div id="setup" class="overlay">
+    <div class="panel">
+      <h2>🎲 월드 다이스</h2>
+      <p>세계 도시를 사고 건물을 올려서 마지막까지 살아남으세요!</p>
+      <label>플레이어 수
+        <select id="player-count">
+          <option>2</option>
+          <option>3</option>
+          <option selected>4</option>
+        </select>
+      </label>
+      <div id="name-inputs"></div>
+      <button id="btn-start">게임 시작</button>
+    </div>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <div class="panel">
+      <h2 id="winner-text"></h2>
+      <button onclick="location.reload()">다시 하기</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
